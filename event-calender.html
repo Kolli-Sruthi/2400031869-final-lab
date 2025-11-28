@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e9f5ff;
+            padding: 20px;
+        }
+        .container {
+            width: 450px;
+            background: white;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, button {
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+        }
+        button {
+            background: #28a745;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1f7e32;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Event Calendar</h2>
+
+    <form id="eventForm">
+        <label>Event Name:</label>
+        <input type="text" id="eventName" required>
+
+        <label>Date:</label>
+        <input type="date" id="eventDate" required>
+
+        <button type="submit">Add Event</button>
+    </form>
+
+    <h3>Upcoming Events</h3>
+    <ul id="eventList"></ul>
+</div>
+
+<script>
+    document.getElementById("eventForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("eventName").value;
+        const date = document.getElementById("eventDate").value;
+
+        let li = document.createElement("li");
+        li.textContent = date + " - " + name;
+
+        document.getElementById("eventList").appendChild(li);
+
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
